@@ -1,0 +1,139 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[brazilian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{navy}{HTML}{0F2342}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{slate}{HTML}{475569}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{teal}{HTML}{0F766E}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=navy,bg=softbg}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.25cm,dp=0.3cm,leftskip=0.7cm,rightskip=0.7cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{amber}\rule{\paperwidth}{2pt}}
+}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.7cm]{author in head/foot}%
+      \tiny\color{slate}Exemplo gerado por IA (Beamer 16:9 · Padrão Assertion-Evidence)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=0.7cm]{date in head/foot}%
+      \hfill\tiny\color{navy}\bfseries\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}}%
+}
+
+\begin{document}
+
+% Slide 1: Capa moderna
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([xshift=0.36\paperwidth]current page.south west);
+  \fill[amber] ([xshift=0.36\paperwidth]current page.north west) rectangle ([xshift=0.368\paperwidth]current page.south west);
+  \node[anchor=west,text width=0.28\paperwidth,white,font=\sffamily] at ([xshift=0.6cm,yshift=0.4cm]current page.west) {
+    {\tiny\color{amber}\bfseries DEFESA DE DISSERTAÇÃO}\\[8pt]
+    {\scriptsize PESC / COPPE / UFRJ}\\[4pt]
+    {\scriptsize Rio de Janeiro · 2026}
+  };
+  \node[anchor=west,text width=0.54\paperwidth,navy,font=\sffamily] at ([xshift=0.42\paperwidth,yshift=0.3cm]current page.west) {
+    {\LARGE\bfseries Recuperação Semântica Híbrida para Mentoria Acadêmica}\\[12pt]
+    {\normalsize\color{slate}Redução de alucinações em tutores baseados em LLMs por meio de grafos de citações verificadas}\\[18pt]
+    {\small\bfseries Candidato Exemplo} · {\small\color{slate}Orientação: Prof. Geraldo Xexéo}
+  };
+\end{tikzpicture}
+\end{frame}
+
+% Slide 2: Assertion-Evidence (Problema + Evidência Visual)
+\begin{frame}{LLMs sem ancoragem fabricam 23\% das citações em revisões de literatura}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.56\textwidth}
+    \vspace{4pt}
+    \begin{tikzpicture}[scale=0.88]
+      \draw[->,thick,slate] (0,0) -- (7.2,0) node[right,font=\scriptsize]{Abordagem};
+      \draw[->,thick,slate] (0,0) -- (0,4.2) node[above,font=\scriptsize]{Citações inválidas (\%)};
+      \fill[red!65!black] (0.8,0) rectangle (2.1,3.45);
+      \node[above,font=\scriptsize\bfseries,red!65!black] at (1.45,3.45) {23,0\%};
+      \node[below,font=\scriptsize,align=center] at (1.45,0) {LLM puro};
+      \fill[amber] (2.9,0) rectangle (4.2,1.35);
+      \node[above,font=\scriptsize\bfseries,amber] at (3.55,1.35) {9,0\%};
+      \node[below,font=\scriptsize,align=center] at (3.55,0) {RAG simples};
+      \fill[teal] (5.0,0) rectangle (6.3,0.18);
+      \node[above,font=\scriptsize\bfseries,teal] at (5.65,0.18) {1,2\%};
+      \node[below,font=\scriptsize,align=center] at (5.65,0) {RAG + DOI};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.40\textwidth}
+    \vspace{12pt}
+    \small\color{navy}
+    \textbf{Por que isso importa:}\\[6pt]
+    \color{slate}
+    $\bullet$ Respostas fluentes ocultam erros factuais críticos.\\[8pt]
+    $\bullet$ RAG vetorial reduz o problema, mas falha em metadados.\\[8pt]
+    $\bullet$ Verificação explícita via \texttt{doi.org} derruba erros em \textbf{94\%}.
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Slide 3: Arquitetura visual limpa (zero parede de texto)
+\begin{frame}{O pipeline em três estágios valida cada afirmação antes da resposta}
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=navy,thick,rounded corners=6pt,fill=softbg,minimum width=3.5cm,minimum height=1.8cm,align=center,font=\small\sffamily},
+  arr/.style={-{Stealth[length=3mm]},very thick,amber}
+]
+  \node[box] (a) at (0,0) {\textbf{1. Consulta}\\Pergunta + contexto\\da disciplina};
+  \node[box,fill=blue!6] (b) at (4.8,0) {\textbf{2. Recuperação}\\Busca híbrida\\BM25 + vetorial};
+  \node[box,fill=teal!10,draw=teal] (c) at (9.6,0) {\textbf{3. Verificação}\\Checagem DOI\\e síntese ancorada};
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \node[below=10pt of a,font=\scriptsize\color{slate}] {Entrada controlada};
+  \node[below=10pt of b,font=\scriptsize\color{slate}] {Top-$k$ trechos reais};
+  \node[below=10pt of c,font=\scriptsize\color{teal}\bfseries] {Resposta rastreável};
+\end{tikzpicture}
+\end{center}
+\vspace{6pt}
+\centering\small\color{slate}Cada parágrafo exibido ao aluno carrega link direto para o trecho original indexado.
+\end{frame}
+
+% Slide 4: Conclusão / Síntese
+\begin{frame}{Conclusão: verificação explícita viabiliza o uso acadêmico seguro}
+\vspace{8pt}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=teal,thick,rounded corners=6pt,fill=teal!6,text width=3.6cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{teal}--94\%}\\[4pt]
+        \textbf{Falsas citações}\\
+        \footnotesize Redução medida em 300 consultas de avaliação.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=navy,thick,rounded corners=6pt,fill=softbg,text width=3.6cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{navy}34 ms}\\[4pt]
+        \textbf{Latência p95}\\
+        \footnotesize Busca híbrida compatível com uso interativo.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=amber,thick,rounded corners=6pt,fill=amber!8,text width=3.6cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{amber}100\%}\\[4pt]
+        \textbf{Rastreabilidade}\\
+        \footnotesize Toda afirmação aponta para fonte verificada.
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

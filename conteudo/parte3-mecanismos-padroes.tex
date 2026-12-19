@@ -1,0 +1,85 @@
+% !TeX program = lualatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pt_BR
+
+\chapter{Como os Geradores de Slides Funcionam e Seus Padrões Típicos}
+\label{cap:mecanismos-padroes}
+
+Para usar geradores de slides com discernimento — e evitar que um trabalho acadêmico sério pareça genérico — o estudante precisa compreender a arquitetura interna dessas ferramentas. A maior parte dos ``tiques'' visuais e textuais das apresentações feitas por IA decorre diretamente de como o pipeline de geração opera.
+
+\section{Arquitetura Interna dos Geradores de Slides}
+
+Diferentemente de um designer humano que parte da mensagem central e escolhe uma composição visual sob medida, os geradores atuais (como Gamma, Copilot, Gemini Slides e o gerador de decks do NotebookLM) executam um pipeline sequencial em cinco estágios (Figura~\ref{fig:pipeline-ia}):
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.55cm,
+    stage/.style={draw=corMarinho,thick,rounded corners=5pt,fill=corFundoSuave,minimum width=2.45cm,minimum height=1.55cm,text width=2.25cm,align=center,font=\scriptsize\sffamily},
+    arr/.style={-{Stealth[length=2.4mm]},thick,corAmbar}
+  ]
+    \node[stage] (s1) {\textbf{1. Ingestão}\\Prompt ou PDFs (RAG no NotebookLM)};
+    \node[stage,right=of s1] (s2) {\textbf{2. Roteiro}\\Outline em JSON / Markdown};
+    \node[stage,right=of s2] (s3) {\textbf{3. Template}\\Seleção de grade pré-definida};
+    \node[stage,right=of s3] (s4) {\textbf{4. Slots}\\Texto ajustado ao limite de caracteres};
+    \node[stage,right=of s4,fill=corAmbar!10,draw=corAmbar] (s5) {\textbf{5. Render}\\Ícones, imagens sintéticas e exportação};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+  \end{tikzpicture}
+  \caption{Pipeline típico de geração automatizada de slides em ferramentas contemporâneas.}
+  \label{fig:pipeline-ia}
+\end{figure}
+
+Esse mecanismo explica duas limitações estruturais:
+\begin{enumerate}
+  \item \textbf{O formato dita o conteúdo (e não o inverso):} no estágio~3, o sistema escolhe um template de uma biblioteca finita (grade de 3 cartões, duas colunas, linha do tempo). No estágio~4, o modelo de linguagem preenche cada \emph{slot} com a quantidade exata de palavras esperada pelo layout — inflando ideias simples ou mutilando argumentos complexos.
+  \item \textbf{Mesmo com RAG (caso NotebookLM), a retórica é suavizada:} o NotebookLM elimina grande parte das alucinações factuais no estágio~1 ao recuperar apenas trechos das fontes enviadas, mas os estágios~2 a~4 continuam comprimindo o texto em resumos simétricos e neutros, que raramente destacam tensões metodológicas ou controvérsias científicas.
+\end{enumerate}
+
+\section{Catálogo Visual de Padrões Típicos (``Tiques de IA'')}
+
+Conhecer os padrões recorrentes permite ao aluno identificá-los imediatamente — tanto para corrigir seus próprios rascunhos quanto para ler criticamente apresentações alheias. As Figuras~\ref{fig:padrao1} a~\ref{fig:padrao4} exibem, isoladamente e em escala legível, os quatro slides mais característicos de decks produzidos por NotebookLM, Gamma, Copilot e Gemini Slides sem edição humana rigorosa.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.82\linewidth,frame]{imagens/ia-padrao-1}
+  \caption{Padrão típico~1: grade simétrica de três cartões numerados com texto intercambiável e sem evidência empírica.}
+  \label{fig:padrao1}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.82\linewidth,frame]{imagens/ia-padrao-2}
+  \caption{Padrão típico~2: \emph{split layout} com bullets no molde ``\textbf{Termo:} frase de duas linhas'' acompanhado de ilustração puramente decorativa.}
+  \label{fig:padrao2}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.82\linewidth,frame]{imagens/ia-padrao-4}
+  \caption{Padrão típico~3: linha do tempo genérica em quatro passos (Descoberta $\rightarrow$ Planejamento $\rightarrow$ Execução $\rightarrow$ Otimização), aplicável a qualquer projeto e, portanto, incapaz de explicar um método científico específico.}
+  \label{fig:padrao3}
+\end{figure}
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.82\linewidth,frame]{imagens/ia-padrao-5}
+  \caption{Padrão típico~4: fechamento ``Key Takeaways'' com números redondos e afirmações infladas sem fonte ou protocolo de medição.}
+  \label{fig:padrao4}
+\end{figure}
+
+Os cinco sinais mais confiáveis de uma apresentação gerada por IA sem curadoria editorial são:
+\begin{enumerate}
+  \item \textbf{A Grade de 3 ou 4 Cartões com Ícones (Figura~\ref{fig:padrao1}):} três caixas idênticas com um ícone ou número no topo e parágrafos de exatamente três linhas. Funciona bem para listas taxonômicas genuínas, mas distorce o discurso quando força qualquer assunto em três pilares artificiais.
+  \item \textbf{Bullets ``Negrito + Dois-Pontos'' Simétricos (Figura~\ref{fig:padrao2}):} listas onde todo item segue a sintaxe \emph{\textbf{Substantivo Abstrato:} frase genérica de duas linhas} (ex.: \textbf{Eficiência:} \dots, \textbf{Escalabilidade:} \dots, \textbf{Inovação:} \dots).
+  \item \textbf{Processos Genéricos em 4 Etapas (Figura~\ref{fig:padrao3}):} caixas conectadas por setas descrevendo fases triviais que ocultam as decisões técnicas reais da pesquisa.
+  \item \textbf{Fechamentos Promocionais com KPIs Inflados (Figura~\ref{fig:padrao4}):} fórmulas como ``100\% Alinhamento'' ou ``3$\times$ Produtividade'' sem amostra, método ou incerteza estatística.
+  \item \textbf{Ilustrações Decorativas e Achatamento Hierárquico:} imagens sintéticas que não carregam dados reais combinadas com ritmo monótono do primeiro ao último slide.
+\end{enumerate}
+
+\begin{caixaDica}{Teste Prático de Autoria para o Aluno}
+  Ao revisar qualquer slide assistido por IA, aplique três perguntas: (1) o título continuaria verdadeiro se fosse movido para outro trabalho da mesma área? Se sim, está genérico demais; (2) a imagem ao lado comunica dados ou estrutura real, ou apenas preenche espaço? Se apenas preenche espaço, remova-a; (3) o apresentador consegue explicar o slide com a tela desligada? Se não, o slide ainda não pertence ao apresentador.
+\end{caixaDica}

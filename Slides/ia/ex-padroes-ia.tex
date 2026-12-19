@@ -1,0 +1,151 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[brazilian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{navy}{HTML}{1E293B}
+\definecolor{indigo}{HTML}{4F46E5}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{slate}{HTML}{475569}
+\definecolor{soft}{HTML}{F1F5F9}
+\definecolor{redbad}{HTML}{B91C1C}
+\definecolor{teal}{HTML}{0F766E}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=soft}
+\setbeamercolor{frametitle}{fg=navy,bg=soft}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.7cm,rightskip=0.7cm]{foot}%
+      \tiny\color{slate}Anatomia de Padrões Típicos de Geradores de Slides com IA (NotebookLM / Gamma / Gemini)
+      \hfill\bfseries\color{indigo}\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}}%
+}
+
+\begin{document}
+
+% Padrao 1: Grade de 3 Cartoes com Icones (assinatura do Gamma / NotebookLM)
+\begin{frame}{Padrão Típico 1: A Grade Simétrica de 3 Cartões com Ícones}
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[
+  card/.style={draw=slate!25,rounded corners=8pt,fill=white,text width=3.7cm,minimum height=4.1cm,inner sep=10pt,align=left,font=\footnotesize\sffamily}
+]
+  \node[card] (c1) at (0,0) {
+    \colorbox{indigo!15}{\strut\ \color{indigo}\bfseries 01\ }\\[8pt]
+    {\small\bfseries\color{navy}Eficiência Operacional}\\[4pt]
+    \color{slate}Automatiza tarefas repetitivas e acelera a entrega de resultados com menor esforço manual.
+  };
+  \node[card] (c2) at (4.5,0) {
+    \colorbox{amber!18}{\strut\ \color{amber}\bfseries 02\ }\\[8pt]
+    {\small\bfseries\color{navy}Escalabilidade Dinâmica}\\[4pt]
+    \color{slate}Adapta-se rapidamente a novos contextos organizacionais mantendo consistência visual.
+  };
+  \node[card] (c3) at (9.0,0) {
+    \colorbox{teal!16}{\strut\ \color{teal}\bfseries 03\ }\\[8pt]
+    {\small\bfseries\color{navy}Inovação Contínua}\\[4pt]
+    \color{slate}Desbloqueia novas oportunidades estratégicas orientadas por dados em tempo real.
+  };
+\end{tikzpicture}
+\end{center}
+\vspace{4pt}
+\centering\scriptsize\color{redbad}\bfseries Diagnóstico: layout limpo, porém texto genérico, intercambiável e sem evidência empírica.
+\end{frame}
+
+% Padrao 2: Split Layout Texto + Visual Decorativo (NotebookLM / Gemini)
+\begin{frame}{Padrão Típico 2: Split Layout com Ilustração Decorativa}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.52\textwidth}
+    \vspace{6pt}
+    \begin{tikzpicture}
+      \node[fill=white,draw=slate!20,rounded corners=8pt,text width=6.6cm,inner sep=11pt,font=\footnotesize\sffamily,align=left] {
+        {\small\bfseries\color{indigo}Pontos-Chave Extraídos da Fonte}\\[8pt]
+        \textbf{Integração Rápida:} Conecta múltiplas fontes documentais em um único fluxo de síntese.\\[6pt]
+        \textbf{Clareza Estrutural:} Organiza conceitos complexos em tópicos equilibrados de leitura rápida.\\[6pt]
+        \textbf{Foco Estratégico:} Destaca recomendações práticas para tomada de decisão imediata.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \vspace{6pt}
+    \begin{tikzpicture}
+      \fill[indigo!10,rounded corners=10pt] (0,0) rectangle (5.6,4.5);
+      \draw[indigo!40,thick] (2.8,2.25) circle (1.35cm);
+      \draw[amber!70,thick,dashed] (2.8,2.25) circle (0.85cm);
+      \fill[indigo] (2.8,2.25) circle (0.35cm);
+      \node[white,font=\scriptsize\bfseries] at (2.8,2.25) {IA};
+      \node[below,font=\scriptsize\color{slate}] at (2.8,0.45) {Metáfora visual genérica (sem dados)};
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\vspace{4pt}
+\centering\scriptsize\color{redbad}\bfseries Diagnóstico: bullets com ``negrito + dois-pontos'' simétricos e figura que não transmite dados reais.
+\end{frame}
+
+% Padrao 3: Antes (AI Slop) vs Depois (Slide Academico Rigoroso)
+\begin{frame}{Contraste: Prompt Genérico (``AI Slop'') vs.\ Revisão Acadêmica}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[draw=redbad,thick,rounded corners=6pt,fill=white,text width=6.0cm,minimum height=4.8cm,inner sep=9pt,align=left,font=\scriptsize\sffamily] {
+        {\footnotesize\bfseries\color{redbad}ANTES: Gerado sem restrições}\\[4pt]
+        {\small\bfseries\color{navy}Visão Geral dos Resultados}\\[5pt]
+        \color{slate}
+        $\bullet$ \textbf{Desempenho:} O modelo atingiu resultados promissores nos testes realizados.\\[4pt]
+        $\bullet$ \textbf{Qualidade:} Observou-se melhora significativa na experiência dos usuários.\\[4pt]
+        $\bullet$ \textbf{Impacto:} A solução demonstra grande potencial para aplicações futuras.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[draw=teal,thick,rounded corners=6pt,fill=white,text width=6.0cm,minimum height=4.8cm,inner sep=9pt,align=left,font=\scriptsize\sffamily] {
+        {\footnotesize\bfseries\color{teal}DEPOIS: Assertion-Evidence humano}\\[4pt]
+        {\small\bfseries\color{navy}RAG + DOI reduz erros de 23\% para 1,2\%}\\[5pt]
+        \color{slate}
+        $\bullet$ Amostra: $n = 300$ consultas reais de pós-graduação (COPPE/UFRJ).\\[4pt]
+        $\bullet$ Teste pareado: $p < 0{,}001$, redução relativa de 94,8\% em citações inválidas.\\[4pt]
+        $\bullet$ Limite: depende de metadados ativos em Crossref/DataCite.
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Padrao 4: Timeline / Processo em 4 Passos com Setas (tipico Gamma / Copilot)
+\begin{frame}{Padrão Típico 3: A Linha do Tempo Genérica em 4 Passos}
+\vspace{12pt}
+\begin{center}
+\begin{tikzpicture}[
+  stepbox/.style={draw=indigo!40,thick,rounded corners=6pt,fill=white,text width=2.55cm,minimum height=2.9cm,inner sep=7pt,align=center,font=\scriptsize\sffamily},
+  arr/.style={-{Stealth[length=2.5mm]},very thick,indigo}
+]
+  \node[stepbox] (p1) at (0,0) {\colorbox{indigo!15}{\color{indigo}\bfseries Passo 1}\\[6pt]\textbf{Descoberta}\\[4pt]\color{slate}Mapeamento inicial de necessidades e oportunidades.};
+  \node[stepbox] (p2) at (3.25,0) {\colorbox{indigo!15}{\color{indigo}\bfseries Passo 2}\\[6pt]\textbf{Planejamento}\\[4pt]\color{slate}Definição estratégica de metas e recursos-chave.};
+  \node[stepbox] (p3) at (6.50,0) {\colorbox{indigo!15}{\color{indigo}\bfseries Passo 3}\\[6pt]\textbf{Execução}\\[4pt]\color{slate}Implementação ágil orientada a resultados.};
+  \node[stepbox] (p4) at (9.75,0) {\colorbox{indigo!15}{\color{indigo}\bfseries Passo 4}\\[6pt]\textbf{Otimização}\\[4pt]\color{slate}Monitoramento contínuo e melhoria iterativa.};
+  \draw[arr] (p1) -- (p2);
+  \draw[arr] (p2) -- (p3);
+  \draw[arr] (p3) -- (p4);
+\end{tikzpicture}
+\end{center}
+\vspace{6pt}
+\centering\scriptsize\color{redbad}\bfseries Diagnóstico: serve para qualquer projeto do universo — logo, não explica o método específico do autor.
+\end{frame}
+
+% Padrao 5: Resumo Executivo com KPIs / Takeaways (tipico NotebookLM / Gemini)
+\begin{frame}{Padrão Típico 4: Conclusão ``Key Takeaways'' com Afirmações Infladas}
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[
+  kpi/.style={draw=slate!25,rounded corners=8pt,fill=white,text width=3.6cm,minimum height=3.4cm,inner sep=10pt,align=center,font=\footnotesize\sffamily}
+]
+  \node[kpi] (k1) at (0,0) {{\LARGE\bfseries\color{indigo}100\%}\\[6pt]\textbf{Alinhamento}\\[4pt]\color{slate}Sinergia completa entre estratégia e execução.};
+  \node[kpi] (k2) at (4.4,0) {{\LARGE\bfseries\color{amber}3$\times$}\\[6pt]\textbf{Produtividade}\\[4pt]\color{slate}Aceleração exponencial nos fluxos de trabalho.};
+  \node[kpi] (k3) at (8.8,0) {{\LARGE\bfseries\color{teal}24/7}\\[6pt]\textbf{Inovação}\\[4pt]\color{slate}Transformação digital contínua e sustentável.};
+\end{tikzpicture}
+\end{center}
+\vspace{6pt}
+\centering\scriptsize\color{redbad}\bfseries Diagnóstico: números redondos sem fonte ou método de medição derrubam a credibilidade em bancas.
+\end{frame}
+
+\end{document}

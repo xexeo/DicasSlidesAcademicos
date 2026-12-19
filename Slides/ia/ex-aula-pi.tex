@@ -1,0 +1,236 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[brazilian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\definecolor{navy}{HTML}{0F2342}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{slate}{HTML}{475569}
+\definecolor{softbg}{HTML}{F8FAFC}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{redbad}{HTML}{B91C1C}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{frametitle}{fg=navy,bg=softbg}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm,dp=0.25cm,leftskip=0.65cm,rightskip=0.65cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  {\color{amber}\rule{\paperwidth}{2pt}}
+}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth,ht=2.3ex,dp=1.1ex,leftskip=0.65cm]{f1}%
+      \tiny\color{slate}Engenharia de Software · Partes Interessadas (baseado em G. Xexéo, COPPE/UFRJ)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.3ex,dp=1.1ex,rightskip=0.65cm]{f2}%
+      \hfill\tiny\color{navy}\bfseries\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}}%
+}
+
+\begin{document}
+
+% Slide 1: Capa
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([xshift=0.35\paperwidth]current page.south west);
+  \fill[amber] ([xshift=0.35\paperwidth]current page.north west) rectangle ([xshift=0.358\paperwidth]current page.south west);
+  \node[anchor=west,text width=0.28\paperwidth,white,font=\sffamily] at ([xshift=0.55cm,yshift=0.2cm]current page.west) {
+    {\tiny\color{amber}\bfseries ENGENHARIA DE SOFTWARE}\\[8pt]
+    {\scriptsize PESC / COPPE / UFRJ}\\[4pt]
+    {\scriptsize Aula em 8 slides · 20 min}
+  };
+  \node[anchor=west,text width=0.56\paperwidth,navy,font=\sffamily] at ([xshift=0.41\paperwidth,yshift=0.2cm]current page.west) {
+    {\LARGE\bfseries Partes Interessadas}\\[10pt]
+    {\normalsize\color{slate}Quem afeta, é afetado ou sente-se afetado por um projeto de software}\\[16pt]
+    {\small\bfseries Prof.\ Geraldo Xexéo} · {\small\color{slate}Análise de Sistemas}
+  };
+\end{tikzpicture}
+\end{frame}
+
+% Slide 2: Definicao + SEMAT
+\begin{frame}{Todo projeto existe para gerar valor às partes interessadas}
+\vspace{8pt}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.54\textwidth}
+    \begin{tikzpicture}
+      \node[draw=navy,thick,rounded corners=6pt,fill=softbg,text width=6.7cm,inner sep=11pt,font=\small\sffamily,align=left] {
+        {\footnotesize\color{amber}\bfseries DEFINIÇÃO (GUIA PMBOK)}\\[4pt]
+        ``Indivíduo, grupo ou organização que pode \textbf{afetar}, \textbf{ser afetado} ou \textbf{sentir-se afetado} por uma decisão, atividade ou resultado de um projeto.''
+      };
+    \end{tikzpicture}
+    \vspace{10pt}
+    \small\color{slate}
+    $\bullet$ Incluem apoiadores, neutros e \textbf{opositores}.\\[4pt]
+    $\bullet$ No kernel \textbf{SEMAT/Essence}, formam um Alpha basilar no nível de Cliente.
+  \end{column}
+  \begin{column}{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+      \node[draw=teal,very thick,circle,fill=teal!10,minimum size=2.3cm,align=center,font=\small\bfseries\color{navy}] (pi) at (0,0) {Partes\\Interessadas};
+      \node[draw=navy,rounded corners=4pt,fill=white,font=\scriptsize\bfseries] (a) at (0,2.1) {Oportunidade};
+      \node[draw=navy,rounded corners=4pt,fill=white,font=\scriptsize\bfseries] (b) at (2.4,-0.8) {Requisitos};
+      \node[draw=navy,rounded corners=4pt,fill=white,font=\scriptsize\bfseries] (c) at (-2.4,-0.8) {Uso e Valor};
+      \draw[-{Stealth},thick,amber] (pi) -- (a);
+      \draw[-{Stealth},thick,amber] (pi) -- (b);
+      \draw[-{Stealth},thick,amber] (pi) -- (c);
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Slide 3: Influencia vs Custo de Mudancas
+\begin{frame}{A influência das partes interessadas cai enquanto o custo de mudar sobe}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.58\textwidth}
+    \vspace{6pt}
+    \begin{tikzpicture}[scale=0.95]
+      \draw[->,thick,slate] (0,0) -- (7.0,0) node[right,font=\scriptsize]{Tempo do projeto};
+      \draw[->,thick,slate] (0,0) -- (0,4.2) node[above,font=\scriptsize]{Intensidade};
+      \draw[very thick,teal] (0.3,3.7) .. controls (2.2,3.4) and (4.2,1.2) .. (6.5,0.5);
+      \node[teal,font=\scriptsize\bfseries,anchor=west] at (0.4,3.85) {Influência das partes interessadas};
+      \draw[very thick,redbad] (0.3,0.45) .. controls (2.6,0.7) and (4.5,2.2) .. (6.5,3.85);
+      \node[redbad,font=\scriptsize\bfseries,anchor=east] at (6.5,4.05) {Custo de mudanças};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    \vspace{12pt}
+    \small\color{slate}
+    $\bullet$ \textbf{Início:} decisões em aberto e mudanças baratas.\\[8pt]
+    $\bullet$ \textbf{Fim:} alto custo financeiro, político e de imagem.\\[8pt]
+    $\bullet$ \textbf{Práticas ágeis} aproximam clientes para mitigar esse descompasso.
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Slide 4: Tres circulos concentricos
+\begin{frame}{As partes interessadas distribuem-se em três círculos concêntricos}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.52\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.88]
+      \fill[amber!14] (0,0) circle (2.65cm);
+      \draw[amber!80!black,thick] (0,0) circle (2.65cm);
+      \fill[teal!14] (0,0) circle (1.75cm);
+      \draw[teal,thick] (0,0) circle (1.75cm);
+      \fill[navy!18] (0,0) circle (0.9cm);
+      \draw[navy,thick] (0,0) circle (0.9cm);
+      \node[navy,font=\scriptsize\bfseries,align=center] at (0,0) {Equipe\\e GP};
+      \node[teal!80!black,font=\scriptsize\bfseries] at (0,1.3) {Patrocinador · PMO};
+      \node[amber!80!black,font=\scriptsize\bfseries] at (0,2.2) {Clientes · Reguladores · Comunidade};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \vspace{8pt}
+    \small\color{slate}
+    \textbf{\color{navy}1. Centro:} gerente e equipe de projeto.\\[8pt]
+    \textbf{\color{teal}2. Intermediário:} patrocinador, PMO, governança e comitês.\\[8pt]
+    \textbf{\color{amber!80!black}3. Externo:} clientes, fornecedores, reguladores, comunidade e família.
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Slide 5: Caso concreto — Radar de Transito
+\begin{frame}{Exemplo real: quem é afetado por um radar de trânsito automático?}
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={draw=navy!40,rounded corners=6pt,fill=softbg,text width=3.6cm,minimum height=1.6cm,align=center,font=\scriptsize\sffamily}
+]
+  \node[draw=amber,very thick,rounded corners=8pt,fill=amber!12,text width=3.8cm,minimum height=1.4cm,align=center,font=\small\bfseries\color{navy}] (c) at (0,0) {Sistema de Radar\\de Multas};
+  \node[nd] (a) at (-4.6,1.6) {\textbf{Guardas de trânsito}\\Risco de mudança ou perda de função};
+  \node[nd] (b) at (4.6,1.6) {\textbf{Motoristas e passageiros}\\Menor gravidade de acidentes};
+  \node[nd] (d) at (-4.6,-1.6) {\textbf{Sistema de saúde}\\Queda em internações de trauma};
+  \node[nd] (e) at (4.6,-1.6) {\textbf{Moradores locais}\\Menos atropelamentos, trânsito mais lento};
+  \draw[-{Stealth},thick,slate] (c) -- (a);
+  \draw[-{Stealth},thick,slate] (c) -- (b);
+  \draw[-{Stealth},thick,slate] (c) -- (d);
+  \draw[-{Stealth},thick,slate] (c) -- (e);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% Slide 6: Nunca diga "usuario"
+\begin{frame}{Princípio de análise de negócio: nunca diga apenas ``usuário''}
+\vspace{10pt}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \begin{tikzpicture}
+      \node[draw=redbad,thick,rounded corners=6pt,fill=redbad!5,text width=5.6cm,minimum height=3.8cm,inner sep=10pt,align=left,font=\small\sffamily] {
+        {\bfseries\color{redbad}Evite o rótulo genérico}\\[8pt]
+        $\bullet$ ``O usuário cadastra a consulta.''\\[6pt]
+        $\bullet$ ``O usuário aprova o limite.''\\[8pt]
+        \footnotesize\color{slate}Esconde papéis, autoridade e conflitos reais de interesse.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \begin{tikzpicture}
+      \node[draw=teal,thick,rounded corners=6pt,fill=teal!6,text width=5.6cm,minimum height=3.8cm,inner sep=10pt,align=left,font=\small\sffamily] {
+        {\bfseries\color{teal}Use o papel do domínio}\\[8pt]
+        $\bullet$ Ambulatório: \textbf{paciente}, \textbf{atendente}, \textbf{médico}, \textbf{enfermeira}.\\[6pt]
+        $\bullet$ Banco: \textbf{correntista}, \textbf{caixa}, \textbf{gerente}.
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% Slide 7: Matriz Poder x Interesse
+\begin{frame}{Priorize o engajamento pela matriz Poder $\times$ Interesse}
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \fill[amber!10] (0,2.2) rectangle (4.2,4.4);
+  \fill[redbad!10] (4.2,2.2) rectangle (8.4,4.4);
+  \fill[softbg] (0,0) rectangle (4.2,2.2);
+  \fill[teal!10] (4.2,0) rectangle (8.4,2.2);
+  \draw[thick,navy] (0,0) rectangle (8.4,4.4);
+  \draw[thick,navy] (4.2,0) -- (4.2,4.4);
+  \draw[thick,navy] (0,2.2) -- (8.4,2.2);
+  \node[font=\small\bfseries,navy] at (2.1,3.3) {Manter satisfeito};
+  \node[font=\small\bfseries,redbad] at (6.3,3.3) {Gerenciar de perto};
+  \node[font=\small\bfseries,slate] at (2.1,1.1) {Monitorar};
+  \node[font=\small\bfseries,teal] at (6.3,1.1) {Manter informado};
+  \node[below,font=\scriptsize\bfseries,navy] at (4.2,-0.15) {Interesse no projeto $\longrightarrow$};
+  \node[rotate=90,above,font=\scriptsize\bfseries,navy] at (-0.15,2.2) {Poder de influência $\longrightarrow$};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% Slide 8: Sintese e Evidencia (CHAOS)
+\begin{frame}{Conclusão: cinco dos dez principais fatores de sucesso são pessoas}
+\vspace{8pt}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=teal,thick,rounded corners=6pt,fill=teal!6,text width=3.5cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{teal}5 / 10}\\[4pt]
+        \textbf{Fatores CHAOS}\\
+        \footnotesize Ligados diretamente a partes interessadas e patrocínio.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=navy,thick,rounded corners=6pt,fill=softbg,text width=3.5cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{navy}3}\\[4pt]
+        \textbf{Círculos PMBOK}\\
+        \footnotesize Mapear apoiadores, neutros e opositores cedo.
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    \begin{tikzpicture}
+      \node[draw=amber,thick,rounded corners=6pt,fill=amber!8,text width=3.5cm,inner sep=10pt,align=left,font=\small] {
+        {\LARGE\bfseries\color{amber}0}\\[4pt]
+        \textbf{``Usuários''}\\
+        \footnotesize Nomeie sempre o papel concreto de negócio.
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

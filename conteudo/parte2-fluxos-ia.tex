@@ -1,0 +1,58 @@
+% !TeX program = lualatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pt_BR
+
+\chapter{Fluxos de Trabalho com IA para Apresentações Acadêmicas}
+\label{cap:fluxos-ia}
+
+A geração automatizada de slides transformou radicalmente o custo marginal de produzir material visual acadêmico. Contudo, a redução do tempo de produção não elimina — e frequentemente agrava — a responsabilidade intelectual do apresentador. Esta seção apresenta uma taxonomia objetiva das ferramentas atuais de Inteligência Artificial (IA) para apresentações e propõe um fluxo de trabalho disciplinado em cinco estágios que preserva o rigor científico.
+
+\section{Taxonomia das Ferramentas de Geração de Slides}
+
+As ferramentas contemporâneas dividem-se em três famílias arquiteturais distintas, cada qual com forças, limitações e perfis de risco próprios (Tabela~\ref{tab:taxonomia-ia}).
+
+\begin{table}[htb]
+  \centering
+  \caption{Comparação das três famílias de ferramentas de IA para criação de slides acadêmicos.}
+  \label{tab:taxonomia-ia}
+  \small
+  \begin{tabular}{@{}p{3.0cm}p{3.6cm}p{3.6cm}p{3.6cm}@{}}
+    \toprule
+    \textbf{Família} & \textbf{Exemplos Típicos} & \textbf{Principal Vantagem} & \textbf{Principal Risco} \\
+    \midrule
+    \textbf{1. Código declarativo + LLM} & ChatGPT / Claude / Gemini gerando \texttt{Beamer}, \texttt{Marp}, \texttt{Reveal.js}, \texttt{Typst} ou \texttt{python-pptx} & Controle total sobre tipografia, fórmulas, citações Bib\LaTeX{} e versionamento em Git. & Exige revisão de código e ajuste fino de layout em figuras densas. \\
+    \addlinespace[4pt]
+    \textbf{2. Geradores visuais de deck} & Gamma, Beautiful.ai, Microsoft Copilot (PowerPoint), Gemini Slides & Prototipagem visual imediata, cartões alinhados e temas modernos prontos. & Homogeneização estética (\emph{AI slop}), títulos genéricos e exportação rígida. \\
+    \addlinespace[4pt]
+    \textbf{3. Síntese ancorada em fontes (RAG)} & Google NotebookLM, sistemas RAG sobre PDFs do autor & Reduz drasticamente alucinações ao restringir a geração aos documentos enviados. & Tende a resumir de forma descritiva e neutra, achatando a tese central. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{O Papel do NotebookLM na Preparação Acadêmica}
+
+O \textbf{NotebookLM} representa uma mudança relevante em relação aos geradores genéricos de slides porque opera sobre um conjunto fechado de fontes fornecidas pelo pesquisador (o PDF da dissertação, os artigos de referência, planilhas de resultados ou notas de aula). Essa ancoragem documental (\emph{Retrieval-Augmented Generation}, RAG) mitiga o risco clássico de invenção de referências e métricas.
+
+Na prática acadêmica, o NotebookLM desempenha três funções produtivas:
+\begin{enumerate}
+  \item \textbf{Extração de roteiro fiel às fontes:} gera resumos estruturados, perguntas prováveis de banca e esboços de tópicos citando exatamente os trechos originais do artigo ou dissertação.
+  \item \textbf{Síntese visual e de áudio:} produz rascunhos de decks explicativos e \emph{Audio Overviews} úteis para testar se a linha argumentativa soa clara quando ouvida em voz alta.
+  \item \textbf{Auditoria de lacunas:} expõe rapidamente conceitos que o texto original deixou implícitos e que exigiriam explicação adicional durante uma apresentação oral.
+\end{enumerate}
+
+\begin{caixaAlerta}{Regra de Ouro para o Uso de IA em Slides}
+  Utilize a IA \emph{a montante} (estruturação inicial, revisão de clareza, geração de código \LaTeX{}/TikZ, ensaio de perguntas de banca) e nunca como substituta \emph{a jusante} do domínio intelectual do apresentador. Nenhum número, gráfico ou citação entra no deck final sem conferência direta na fonte primária.
+\end{caixaAlerta}
+
+\section{Fluxo Recomendado em Cinco Estágios}
+
+Um processo disciplinado evita a armadilha de ``gerar vinte slides em trinta segundos'' e depois gastar horas corrigindo superficialidades:
+
+\begin{enumerate}
+  \item \textbf{Definição humana da tese e da audiência:} antes de abrir qualquer IA, o autor fixa em uma frase a conclusão principal, o tempo disponível e o perfil da plateia (banca, congresso ou turma de graduação).
+  \item \textbf{Esboço estruturado assistido por IA:} o autor fornece o texto-base (PDF do artigo ou notas) e solicita apenas o \emph{esqueleto} slide a slide — especificando que cada título deve expressar uma afirmação completa (\emph{assertion}), e não um rótulo vago.
+  \item \textbf{Geração modular de conteúdo e código visual:} em vez de pedir o deck inteiro de uma vez, gera-se bloco a bloco (diagramas TikZ, tabelas comparativas, gráficos de dados reais).
+  \item \textbf{Auditoria factual e poda editorial:} eliminam-se adjetivos vazios (``revolucionário'', ``robusto'', ``inovador''), imagens puramente decorativas e qualquer afirmação sem lastro empírico. Cada citação passa por verificação direta no \texttt{doi.org}.
+  \item \textbf{Ensaio oral com foco em perguntas difíceis:} a IA atua como examinadora crítica, simulando arguições da banca sobre limitações metodológicas e ameaças à validade.
+\end{enumerate}

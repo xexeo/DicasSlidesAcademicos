@@ -1,0 +1,95 @@
+% !TeX program = lualatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pt_BR
+
+\chapter{Técnicas Narrativas e ``Receitas de Bolo'' para Apresentações}
+\label{cap:narrativa-receitas}
+
+Superar a superficialidade dos geradores automáticos exige dominar o que a IA não decide bem sozinha: a \textbf{arquitetura narrativa}. A literatura sobre comunicação científica, consultoria estratégica e retórica visual consolidou diversas estruturas — frequentemente chamadas de ``receitas de bolo'' — que respondem a uma pergunta central: \emph{deve-se começar pelo problema ou pela proposta?}
+
+\section{Problema Primeiro vs.\ Proposta Primeiro}
+
+Não existe uma ordem universalmente superior; a escolha depende do contrato implícito com a audiência:
+
+\begin{itemize}
+  \item \textbf{Proposta ou Conclusão Primeiro (\emph{Top-Down}):} popularizada pelo Princípio da Pirâmide de \citet{minto2009pyramid}, essa abordagem apresenta a resposta central logo na abertura e desdobra os argumentos de suporte em níveis lógicos (estrutura MECE: mutuamente exclusiva e coletivamente exaustiva). Funciona melhor quando a audiência tem pouco tempo, já conhece o problema ou precisa tomar uma decisão rápida (gestores, comitês de financiamento, bancas experientes em apresentações curtas).
+  \item \textbf{Problema Primeiro (\emph{Bottom-Up} / Investigativo):} clássico da tradição científica (estrutura IMRaD e Catecismo de Heilmeier), constrói primeiro a relevância do problema e a lacuna da literatura antes de revelar a proposta e os resultados. Funciona melhor quando a plateia ainda não está convencida de que o problema importa ou precisa compreender o método para confiar na conclusão (aulas, defesas longas, artigos de pesquisa básica).
+\end{itemize}
+
+\section{Panorama das Principais ``Receitas de Bolo''}
+
+A Tabela~\ref{tab:receitas} compara as seis estruturas mais influentes para apresentações acadêmicas e técnicas, indicando sua lógica interna, principais autores e melhor contexto de aplicação.
+
+\begin{table}[htb]
+  \centering
+  \caption{Comparação das principais estruturas narrativas (``receitas de bolo'') para apresentações acadêmicas e técnicas.}
+  \label{tab:receitas}
+  \footnotesize
+  \begin{tabular}{@{}p{2.7cm}p{2.5cm}p{4.3cm}p{4.1cm}@{}}
+    \toprule
+    \textbf{Estrutura} & \textbf{Referência} & \textbf{Sequência / Mecanismo} & \textbf{Melhor Uso Acadêmico} \\
+    \midrule
+    \textbf{Pirâmide / SCQA} & \citet{minto2009pyramid} & Situação $\rightarrow$ Complicação $\rightarrow$ Questão $\rightarrow$ \textbf{Resposta primeiro} + argumentos MECE. & Relatórios executivos, bancas curtas, defesa de projetos de financiamento. \\
+    \addlinespace[4pt]
+    \textbf{IMRaD / Problema $\rightarrow$ Solução} & Tradição científica & Contexto $\rightarrow$ Problema e lacuna $\rightarrow$ Proposta/Método $\rightarrow$ Evidências $\rightarrow$ Limitações. & Defesas de dissertação/tese, exames de qualificação, artigos em congressos. \\
+    \addlinespace[4pt]
+    \textbf{Assertion-Evidence} & \citet{alley2013craft}; \citet{garner2013assertion} & Título como \textbf{frase-afirmação completa} + corpo ocupado por evidência visual (sem listas longas). & Qualquer apresentação técnica ou científica com dados, gráficos ou arquiteturas. \\
+    \addlinespace[4pt]
+    \textbf{Storytelling / Sparkline} & \citet{duarte2010resonate} & Alternância rítmica entre \emph{o que é} (status quo) e \emph{o que poderia ser} (visão), culminando em chamado à ação. & Palestras magnas (\emph{keynotes}), divulgação científica, aulas inaugurais. \\
+    \addlinespace[4pt]
+    \textbf{ABT (And, But, Therefore)} & \citet{olson2015houston} & Fatos estabelecidos (\textbf{E}) $\rightarrow$ tensão ou contradição (\textbf{Mas}) $\rightarrow$ consequência/pesquisa (\textbf{Portanto}). & Abertura de 2 minutos, \emph{lightning talks}, resumo oral de artigos. \\
+    \addlinespace[4pt]
+    \textbf{Presentation Zen \& 10/20/30} & \citet{reynolds2012zen}; \citet{kawazaki:2005} & Minimalismo visual (uma ideia por slide), alta razão sinal-ruído, disciplina estrita de tempo e fonte. & Aulas expositivas, seminários rápidos e \emph{pitches} de inovação. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Aprofundamento: Storytelling, ABT e Assertion-Evidence}
+
+Três técnicas merecem destaque especial na formação de pesquisadores e estudantes de pós-graduação porque atacam exatamente as falhas mais comuns de apresentações geradas por IA:
+
+\subsection{Storytelling e a \emph{Sparkline} de Nancy Duarte}
+Em \emph{Resonate}, \citet{duarte2010resonate} analisou discursos históricos e apresentações técnicas de alto impacto, mostrando que narrativas memoráveis não progridem em linha plana: elas oscilam entre o estado atual (\emph{what is}) e o estado desejado (\emph{what could be}), criando contraste emocional e intelectual até uma ``nova normalidade''. Em uma palestra científica, essa oscilação traduz-se em alternar limitações concretas do estado da arte com demonstrações do que o método proposto viabiliza.
+
+\subsection{A Estrutura ABT de Randy Olson}
+\citet{olson2015houston} diagnosticou que cientistas frequentemente caem no padrão monótono \textbf{AAA} (\emph{And, And, And}): uma lista infinita de fatos desconectados (``fizemos isso, e depois aquilo, e também testamos outro algoritmo''). A correção mínima é o molde \textbf{ABT} (\emph{And, But, Therefore}): estabelece-se o consenso (\textbf{E}), introduz-se a fratura ou problema não resolvido (\textbf{Mas}) e anuncia-se a investigação ou proposta como consequência lógica (\textbf{Portanto}).
+
+\subsection{Assertion-Evidence de Michael Alley}
+Enquanto o Storytelling e o ABT organizam o \emph{arco global} da palestra, o modelo \emph{Assertion-Evidence} \citep{alley2013craft} disciplina \emph{cada slide individual}. Em estudo controlado com estudantes de engenharia, \citet{garner2013assertion} comprovaram que slides com título declarativo completo e evidência visual produzem compreensão significativamente superior e menor carga cognitiva do que o padrão tradicional de título tópico + lista de marcadores.
+
+\subsection{A Regra 10-20-30 de Guy Kawasaki na Academia}
+Originalmente proposta para \emph{pitches} a investidores \citep{kawazaki:2005}, a \textbf{Regra 10-20-30} prescreve \textbf{no máximo 10 slides}, apresentados em \textbf{20 minutos}, com \textbf{fonte mínima de 30 pontos}. Embora uma defesa de doutorado de 50~minutos ou uma aula de 2~horas exijam naturalmente mais quadros, os três números funcionam como um excelente antídoto contra o excesso gerado por IA:
+\begin{itemize}
+  \item \textbf{10 slides (disciplina de foco):} obriga o autor a selecionar apenas os conceitos nucleares — como ilustrado na aula de 8~slides da Figura~\ref{fig:aula-pi} — em vez de aceitar os 25~slides prolixos que um gerador automático produz por padrão.
+  \item \textbf{20 minutos (ritmo e espaço para debate):} reserva tempo real para perguntas da banca ou da turma, onde se demonstra verdadeiro domínio do assunto.
+  \item \textbf{30 pontos (legibilidade e concisão):} impede fisicamente a colocação de paredes de texto no slide, forçando frases curtas e apoio visual.
+\end{itemize}
+
+\section{Guia Rápido de Decisão}
+
+A Figura~\ref{fig:decisao-narrativa} resume qual receita adotar conforme o objetivo e o perfil da audiência.
+
+\begin{figure}[htb]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.8cm and 1.1cm,
+    q/.style={draw=corMarinho,thick,rounded corners=5pt,fill=corFundoSuave,text width=3.4cm,align=center,font=\scriptsize\sffamily\bfseries,inner sep=6pt},
+    a/.style={draw=corTeal,thick,rounded corners=5pt,fill=corTeal!7,text width=3.6cm,align=center,font=\scriptsize\sffamily,inner sep=6pt},
+    arr/.style={-{Stealth[length=2.2mm]},thick,corSlate}
+  ]
+    \node[q] (root) {Qual é o papel principal da audiência?};
+    \node[a,below left=1.1cm and 1.2cm of root] (dec) {\textbf{Decidir / Aprovar}\\(Banca curta, comitê, gestor)\\$\Rightarrow$ \textbf{Proposta primeiro}\\(Pirâmide / SCQA + Assertion-Evidence)};
+    \node[a,below=1.1cm of root] (ava) {\textbf{Avaliar rigor científico}\\(Defesa de tese, congresso)\\$\Rightarrow$ \textbf{Problema primeiro}\\(ABT na abertura + IMRaD + Assertion-Evidence)};
+    \node[a,below right=1.1cm and 1.2cm of root] (insp) {\textbf{Aprender / Engajar}\\(Aula, keynote, divulgação)\\$\Rightarrow$ \textbf{Narrativa progressiva}\\(Sparkline / Storytelling + Presentation Zen)};
+    \draw[arr] (root.south) -- (dec.north);
+    \draw[arr] (root.south) -- (ava.north);
+    \draw[arr] (root.south) -- (insp.north);
+  \end{tikzpicture}
+  \caption{Guia rápido para escolher entre começar pela proposta, pelo problema ou por uma curva narrativa.}
+  \label{fig:decisao-narrativa}
+\end{figure}
+
+\begin{caixaReceita}{Combinação Prática Recomendada para Defesas na COPPE/UFRJ}
+  Abra a apresentação em 90 segundos usando \textbf{ABT} (contexto \textbf{E} importância, \textbf{Mas} lacuna clara, \textbf{Portanto} contribuição da tese); organize o miolo na sequência \textbf{IMRaD} (problema $\rightarrow$ método $\rightarrow$ resultados $\rightarrow$ ameaças à validade); construa cada slide técnico no formato \textbf{Assertion-Evidence}; e feche com síntese \emph{top-down} no estilo \textbf{Pirâmide de Minto}.
+\end{caixaReceita}

@@ -2,103 +2,215 @@
 % !BIB program = biber
 % !TeX encoding = UTF-8
 % !TeX spellcheck = pt_BR
-\documentclass[12pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{csquotes}
+\documentclass[11pt,a4paper,oneside]{book}
+
+\usepackage{fontspec}
 \usepackage[brazilian]{babel}
+\usepackage{csquotes}
+\usepackage[left=2.5cm,right=2.3cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+
+% Paleta moderna do livro + paleta IBM acessível da Parte I
+\definecolor{corMarinho}{HTML}{0F2342}
+\definecolor{corAmbar}{HTML}{D97706}
+\definecolor{corTeal}{HTML}{0F766E}
+\definecolor{corSlate}{HTML}{475569}
+\definecolor{corFundoSuave}{HTML}{F8FAFC}
+\definecolor{corBorda}{HTML}{CBD5E1}
 \definecolor{ibm1}{HTML}{648fff}
 \definecolor{ibm2}{HTML}{785ef0}
 \definecolor{ibm3}{HTML}{dc267f}
 \definecolor{ibm4}{HTML}{fe6100}
 \definecolor{ibm5}{HTML}{ffb000}
 
-\usepackage{amsmath}
-\usepackage{amsfonts}
-\usepackage{amssymb}
+\usepackage{amsmath,amsfonts,amssymb}
 \usepackage{graphicx}
+\usepackage{booktabs}
 \usepackage{outlines}
 \usepackage{indentfirst}
 \usepackage{datetime}
-\setlength{\parskip}{.5em}
+\setlength{\parskip}{0.45em}
 \usepackage{enumitem}
-\usepackage[backend=biber,style=authoryear,
-natbib]{biblatex}
-\addbibresource{dicassidles.bib}
-\setlist{nosep}
+\setlist{nosep,topsep=4pt}
 \usepackage[section]{placeins}
 \def\tam{0.6}
-%\usepackage{draftwatermark}
-%\SetWatermarkText{D|BAFT}
-%\SetWatermarkScale{1}
 \usepackage[all]{nowidow}
 \nowidow
 \noclub
 \usepackage[export]{adjustbox}
-\usepackage[scale=1.5]{ccicons}
-\usepackage{authblk}
+\usepackage[scale=1.4]{ccicons}
 \usepackage{subfig}
 \usepackage{listings}
-\lstset{basicstyle=\footnotesize\ttfamily,breaklines=true,frame=tb,numbers=left}
+\lstset{
+  basicstyle=\footnotesize\ttfamily,
+  backgroundcolor=\color{corFundoSuave},
+  rulecolor=\color{corBorda},
+  frame=single,
+  framesep=6pt,
+  breaklines=true,
+  numbers=left,
+  numberstyle=\tiny\color{corSlate},
+  inputencoding=utf8
+}
 \renewcommand\lstlistingname{Listagem}
 \lstloadlanguages{[LaTeX]TeX}
-\usepackage{hyperref}
 
+% Caixas modernas de destaque
+\usepackage[most]{tcolorbox}
+\newtcolorbox{caixaDica}[1]{
+  colback=corTeal!5,colframe=corTeal,coltitle=white,
+  fonttitle=\sffamily\bfseries\small,title={Dica · #1},
+  arc=4pt,boxrule=0.8pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt
+}
+\newtcolorbox{caixaAlerta}[1]{
+  colback=corAmbar!7,colframe=corAmbar!85!black,coltitle=white,
+  fonttitle=\sffamily\bfseries\small,title={Atenção · #1},
+  arc=4pt,boxrule=0.8pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt
+}
+\newtcolorbox{caixaReceita}[1]{
+  colback=corMarinho!5,colframe=corMarinho,coltitle=white,
+  fonttitle=\sffamily\bfseries\small,title={Receita Prática · #1},
+  arc=4pt,boxrule=0.8pt,left=8pt,right=8pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt
+}
 
+% Títulos modernos (Part, Chapter, Section)
+\usepackage{titlesec}
+\titleformat{\part}[display]
+  {\centering\sffamily\bfseries\color{corMarinho}}
+  {\large\MakeUppercase{\partname~\thepart}\\[6pt]{\color{corAmbar}\rule{4cm}{2.5pt}}}
+  {14pt}
+  {\Huge}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{corMarinho}}
+  {\small\color{corAmbar}\MakeUppercase{\chaptername~\thechapter}}
+  {4pt}
+  {\LARGE}
+  [\vspace{4pt}{\color{corBorda}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{corMarinho}}
+  {\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{corSlate}}
+  {\thesubsection}{0.6em}{}
 
-\title{Dicas para Provas de Aula}
-\author{Geraldo Xexéo}
-\affil{\url{xexeo@ufrj.br} \\
-    \url{http://xexeo.net}}
-\date{\ccbyncsa\  - \today}
+% Cabeçalhos e rodapés limpos
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{corSlate}\leftmark}
+\fancyhead[R]{\footnotesize\sffamily\color{corMarinho}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{corBorda}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\sffamily\color{corSlate}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
 
+% Bibliografia BibLaTeX/Biber
+\usepackage[backend=biber,style=authoryear,natbib]{biblatex}
+\addbibresource{dicassidles.bib}
 
-\author{Geraldo Xexéo}
-\title{Dicas de Como Fazer Slides Acadêmicos}
+\usepackage[colorlinks=true,linkcolor=corMarinho,citecolor=corTeal,urlcolor=corTeal]{hyperref}
+\hypersetup{
+  pdftitle={Dicas de Como Fazer Slides Acadêmicos},
+  pdfauthor={Geraldo Xexéo}
+}
 
 \begin{document}
 
+% ==================== CAPA MODERNA ====================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[corMarinho] (current page.north west) rectangle ([yshift=-8.8cm]current page.north east);
+  \fill[corAmbar] ([yshift=-8.8cm]current page.north west) rectangle ([yshift=-9.05cm]current page.north east);
+  \fill[corFundoSuave] ([yshift=-9.05cm]current page.north west) rectangle (current page.south east);
+  \node[anchor=north west,text width=15.5cm,white,font=\sffamily] at ([xshift=2.4cm,yshift=-2.1cm]current page.north west) {
+    {\small\color{corAmbar}\bfseries GUIA PRÁTICO E ANALÍTICO · EDIÇÃO REFORMULADA}\\[14pt]
+    {\fontsize{28}{38}\selectfont\bfseries Dicas de Como Fazer\\[4pt]Slides Acadêmicos}\\[14pt]
+    {\large\color{white!85}Da Visão Tradicional às Apresentações com Inteligência Artificial}
+  };
+  \node[anchor=north west,text width=15.5cm,corMarinho,font=\sffamily] at ([xshift=2.4cm,yshift=-11.2cm]current page.north west) {
+    {\Large\bfseries Geraldo Xexéo}\\[6pt]
+    {\normalsize\color{corSlate}Programa de Engenharia de Sistemas e Computação, COPPE}\\
+    {\normalsize\color{corSlate}Universidade Federal do Rio de Janeiro}\\[14pt]
+    {\small\color{corTeal}\texttt{xexeo@ufrj.br} \quad·\quad \texttt{https://xexeo.net} \quad·\quad \texttt{https://xexeo.github.io/DicasSlidesAcademicos/}}
+  };
+  \node[anchor=north west,text width=15.5cm,corSlate,font=\sffamily\small] at ([xshift=2.4cm,yshift=-16.5cm]current page.north west) {
+    \textbf{\color{corMarinho}Estrutura em Três Partes}\\[6pt]
+    \textbf{Parte I — Visão Tradicional:} fundamentos, conteúdo, estilo, dinâmica, aulas, defesas e ferramentas clássicas.\\[4pt]
+    \textbf{Parte II — Visão com Inteligência Artificial:} fluxos de trabalho com IA e NotebookLM, aula completa de Engenharia de Software e exemplos reais em Beamer 16:9.\\[4pt]
+    \textbf{Parte III — Análise Crítica e Narrativa:} revisão das críticas acadêmicas e de mercado, padrões típicos de geradores de slides e ``receitas de bolo'' (Pirâmide de Minto, IMRaD, Assertion-Evidence, Storytelling, ABT e Regra 10-20-30).
+  };
+  \node[anchor=south west,corSlate,font=\sffamily\footnotesize] at ([xshift=2.4cm,yshift=1.8cm]current page.south west) {
+    \ccbyncsa\quad Rio de Janeiro · \today
+  };
+\end{tikzpicture}
+\end{titlepage}
 
+\frontmatter
+\chapter*{Prefácio à Nova Edição}
+Este livro fornece orientações práticas e análise crítica para a criação de slides de aula, apresentações em congressos e defesas de projetos finais, dissertações, teses e exames de qualificação.
 
-\maketitle
-
-\begin{abstract}
-    Este artigo fornece dicas de como fazer slides de aula, para apresentações em congressos e para defesas de projeto final, dissertações, teses e exames de qualificação.
-\end{abstract}
+A ascensão de geradores automáticos de apresentações baseados em Inteligência Artificial tornou indispensável atualizar o guia original. Esta edição organiza o material em três partes complementares: a \textbf{Parte~I} preserva integralmente a visão tradicional e seus exemplos reais; a \textbf{Parte~II} apresenta fluxos de trabalho modernos com IA (incluindo o papel do NotebookLM) acompanhados de slides reais compilados em \LaTeX{}; e a \textbf{Parte~III} oferece uma análise crítica fundamentada na literatura sobre os riscos da terceirização cognitiva, os padrões visuais recorrentes da IA e as principais estruturas narrativas para apresentações eficazes.
 
 \tableofcontents
 
+\mainmatter
 
+% ==================== PARTE I ====================
+\part{Visão Tradicional}
+
+\chapter{Fundamentos, Conteúdo e Estilo de Slides}
 \input{conteudo/introducao}
 \input{conteudo/conteudoslides}
 \input{conteudo/estilodosslides}
 \input{conteudo/usodesecoes}
+
+\chapter{Dinâmica, Aulas, Defesas e Apresentações}
 \input{conteudo/dinamica}
 \input{conteudo/quebrando}
 \input{conteudo/slidesaulas}
 \input{conteudo/defesas}
 \input{conteudo/apresentacoes}
 \input{conteudo/outrosusos}
+
+\chapter{Ferramentas Clássicas e Primeiras Notas sobre IA}
 \input{conteudo/ferramentas}
 \input{conteudo/usodeIA}
 
+% ==================== PARTE II ====================
+\part{Visão com Inteligência Artificial}
 
-\printbibliography
+\input{conteudo/parte2-fluxos-ia}
+\input{conteudo/parte2-exemplos-ia}
 
+% ==================== PARTE III ====================
+\part{Análise Crítica: IA, Padrões e Técnicas Narrativas}
 
-\section*{Reclamações e Sugestões}
+\input{conteudo/parte3-criticas-ia}
+\input{conteudo/parte3-mecanismos-padroes}
+\input{conteudo/parte3-narrativa-receitas}
 
-Reclamações e sugestões podem ser enviadas por e-mail para mim, ou colocadas como issues no GitHub usado para distribuir este artigo.
+% ==================== PÓS-TEXTUAL ====================
+\backmatter
 
-\section*{Licença}
+\printbibliography[heading=bibintoc,title={Referências Bibliográficas}]
 
+\input{conteudo/declaracao-ia}
+
+\chapter*{Reclamações, Sugestões e Licença}
+\addcontentsline{toc}{chapter}{Reclamações, Sugestões e Licença}
+Reclamações e sugestões podem ser enviadas por e-mail para o autor ou registradas como \emph{issues} no repositório GitHub do projeto (\url{https://github.com/xexeo/DicasSlidesAcademicos}).
+
+\medskip
 \input{ccbyncsa}
-
-
-
-
 
 \end{document}

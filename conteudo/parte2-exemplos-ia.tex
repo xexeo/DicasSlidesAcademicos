@@ -1,0 +1,75 @@
+% !TeX program = lualatex
+% !BIB program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = pt_BR
+
+\chapter{Exemplos Práticos de Apresentações Assistidas por IA}
+\label{cap:exemplos-ia}
+
+Este capítulo apresenta exemplos concretos de slides gerados com auxílio de IA. O primeiro exemplo mostra uma \textbf{aula completa de Engenharia de Software sobre Partes Interessadas}, construída diretamente a partir do capítulo homônimo do livro \emph{Análise de Sistemas} de Geraldo Xexéo, exibida em miniatura (8~slides) para ilustrar o ritmo de uma aula de 20~minutos. O segundo exemplo detalha uma mini-apresentação de defesa no padrão \emph{Assertion-Evidence}, seguida pelo contraste direto entre um prompt ingênuo e um prompt estruturado. Todos os códigos-fonte encontram-se em \texttt{Slides/ia/}.
+
+\section{Exemplo A: Aula Completa de Engenharia de Software (Partes Interessadas)}
+
+A Figura~\ref{fig:aula-pi} apresenta a sequência integral de uma aula de 20~minutos sobre \textbf{Partes Interessadas} (\emph{stakeholders}), respeitando a disciplina de concisão (8~slides, abaixo do teto de 10~slides da regra 10-20-30). Cada slide cumpre um papel narrativo claro: capa (1), definição PMBOK e SEMAT/Essence (2), curva inversa entre influência e custo de mudanças (3), três círculos concêntricos (4), exemplo concreto do radar de trânsito (5), princípio ``nunca diga usuário'' (6), matriz Poder $\times$ Interesse (7) e síntese quantitativa baseada no relatório CHAOS (8).
+
+\begin{figure}[htb]
+  \centering
+  \subfloat[1. Capa]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-1}}\hfill
+  \subfloat[2. Definição e SEMAT]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-2}}\\[6pt]
+  \subfloat[3. Influência vs.\ Custo]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-3}}\hfill
+  \subfloat[4. Três círculos PMBOK]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-4}}\\[6pt]
+  \subfloat[5. Caso: radar de trânsito]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-5}}\hfill
+  \subfloat[6. Nunca diga ``usuário'']{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-6}}\\[6pt]
+  \subfloat[7. Matriz Poder $\times$ Interesse]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-7}}\hfill
+  \subfloat[8. Síntese e CHAOS]{\includegraphics[width=0.45\linewidth,frame]{imagens/ia-aula-pi-8}}
+  \caption{Visão geral em miniaturas de uma aula completa de 8~slides sobre Partes Interessadas (Engenharia de Software), gerada em Beamer 16:9 a partir do livro-texto do autor.}
+  \label{fig:aula-pi}
+\end{figure}
+
+Observar a aula inteira em grade reduzida (\emph{storyboard}) revela qualidades impossíveis de avaliar em um único slide isolado: alternância constante de formatos (gráfico de curva, círculos concêntricos, mapa radial de impacto, contraste em duas colunas, matriz 2$\times$2 e cartões de fechamento), zero repetição mecânica de templates e títulos que, lidos em sequência, contam a história completa da aula.
+
+\section{Exemplo B: Mini-Deck de Defesa no Padrão Assertion-Evidence}
+
+A Figura~\ref{fig:ia-deck} exibe quatro slides de uma defesa de dissertação gerados com IA a partir de um prompt estruturado com restrições explícitas: proporção 16:9, paleta sóbria, títulos declarativos contendo a conclusão principal de cada slide \citep{alley2013craft} e diagramas vetoriais editáveis em TikZ.
+
+\begin{figure}[htb]
+  \centering
+  \subfloat[Capa moderna com hierarquia tipográfica clara]{\includegraphics[width=0.47\linewidth,frame]{imagens/ia-deck-1}}\hfill
+  \subfloat[Slide \emph{Assertion-Evidence}: afirmação no título + gráfico]{\includegraphics[width=0.47\linewidth,frame]{imagens/ia-deck-2}}\\[8pt]
+  \subfloat[Arquitetura limpa em TikZ sem paredes de texto]{\includegraphics[width=0.47\linewidth,frame]{imagens/ia-deck-3}}\hfill
+  \subfloat[Síntese quantitativa orientada a evidências]{\includegraphics[width=0.47\linewidth,frame]{imagens/ia-deck-4}}
+  \caption{Mini-deck de defesa em Beamer 16:9 gerado com assistência de IA seguindo restrições explícitas de design, concisão e rigor factual.}
+  \label{fig:ia-deck}
+\end{figure}
+
+\section{Contraste entre Prompt Ingênuo e Prompt Estruturado}
+
+A qualidade de um slide assistido por IA depende muito mais da especificação do problema do que da ferramenta escolhida. A Listagem~\ref{lst:prompt-comparacao} contrasta um pedido genérico — que produz invariavelmente texto superficial — com uma instrução estruturada que força a IA a operar como assistente editorial rigoroso.
+
+\begin{lstlisting}[caption={Comparação entre prompt ingênuo e prompt estruturado para geração de slides acadêmicos.},label={lst:prompt-comparacao}]
+% PROMPT INGENUO (gera "AI slop"):
+"Crie uma apresentacao de 10 slides sobre Partes Interessadas.
+ Deixe bonita e moderna."
+
+% PROMPT ESTRUTURADO (gera rascunho academico util):
+"Atue como editor cientifico. Com base APENAS no capitulo anexado:
+ 1. Proponha uma aula de 8 slides para 20 min (Engenharia de Software).
+ 2. Cada titulo deve ser uma afirmacao completa (Assertion-Evidence).
+ 3. Alterne os layouts visuais (curva, circulos, mapa, matriz 2x2).
+ 4. Inclua o exemplo do radar de transito e o principio 'nunca diga
+    usuario' com papeis concretos de negocio.
+ 5. Nao invente estatisticas nem adjetivos promocionais."
+\end{lstlisting}
+
+A Figura~\ref{fig:ia-contraste} ilustra o efeito direto dessa mudança de instrução sobre um mesmo slide de resultados.
+
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.88\linewidth,frame]{imagens/ia-padrao-3}
+  \caption{Contraste direto entre um slide produzido por prompt genérico (esquerda) e sua revisão acadêmica orientada a evidências (direita).}
+  \label{fig:ia-contraste}
+\end{figure}
+
+\begin{caixaDica}{Quando Usar Código (\LaTeX{}/Marp) vs.\ Geradores Visuais}
+  Para teses, dissertações, aulas técnicas com equações e diagramas formais, fluxos baseados em texto (\texttt{Beamer}, \texttt{ModelTeX}, \texttt{Marp}) oferecem reprodutibilidade superior. Para exploração rápida de um conjunto de PDFs, o \textbf{NotebookLM} acelera o rascunho inicial — desde que cada slide passe por reescrita crítica antes da apresentação.
+\end{caixaDica}
